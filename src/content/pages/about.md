@@ -14,7 +14,7 @@ My website. Mostly tech stuff I've figured out, and sometimes games.
 It's a cat. It used to look a lot more like bread. You can pet it, and on a computer you can let it out to chase your mouse.
 
 **Where did the cat come from?**\
-The homepage used to be a pixel-art room, and the cat lived there. The room's gone now (it's in the [changelog](/changelog/)) but the cat stayed.
+The homepage used to be a pixel-art room, and the cat lived there. The room's gone now but the cat stayed.
 
 **Why is the cat asleep?**\
 It's night where you are. It wakes up at 7am.

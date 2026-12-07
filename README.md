@@ -38,7 +38,7 @@ Send the text and any images, and ask for the post to be published.
 
 ## Pages
 
-`/about`, `/now`, `/changelog` and `/colophon` are Markdown files in `src/content/pages/`. Add a file there, such as `uses.md`, and it appears at `/uses/` with a link in the footer. The `order` field sets its place in the footer.
+`/about` and `/colophon` are Markdown files in `src/content/pages/`. Add a file there, such as `uses.md`, and it appears at `/uses/` with a link in the footer. The `order` field sets its place in the footer.
 
 ## Running it on your computer
 
