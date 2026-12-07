@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import PixelText from '../components/PixelText.astro';
+import { SITE, NAV } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+}
+
+const { title, description = SITE.description, type = 'website', published } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+
+// Every page in src/content/pages gets a footer link automatically.
+const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
+const footerLinks = [
+  { href: '/writing/', label: 'Writing' },
+  ...pages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
+  { href: '/rss.xml', label: 'RSS feed' },
+];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label={`${SITE.title}, home page`}>
+          <PixelText text={SITE.title} scale={3} decorative />
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {
+              NAV.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div class="pixel-rule" aria-hidden="true"></div>
+        <nav aria-label="Site">
+          <ul class="footer-links">
+            {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="footer-row">
+          <p>© {year} {SITE.author}</p>
+          <div class="theme-switch" role="group" aria-label="Colour theme">
+            <button type="button" data-theme-choice="auto">Auto</button>
+            <button type="button" data-theme-choice="light">Light</button>
+            <button type="button" data-theme-choice="dark">Dark</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll('[data-theme-choice]');
+        const current = () => root.dataset.theme || 'auto';
+        const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === current())));
+        buttons.forEach((b) =>
+          b.addEventListener('click', () => {
+            const choice = b.dataset.themeChoice;
+            if (choice === 'auto') delete root.dataset.theme;
+            else root.dataset.theme = choice;
+            try {
+              if (choice === 'auto') localStorage.removeItem('theme');
+              else localStorage.setItem('theme', choice);
+            } catch {}
+            sync();
+          }),
+        );
+        sync();
+      })();
+    </script>
+  </body>
+</html>

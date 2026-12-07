@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingMinutes, tagSlug, postUrl, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, updated, draft, tags } = post.data;
+const minutes = readingMinutes(post.body);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title={title} description={description} type="article" published={date}>
+  <article>
+    <header class="post-header">
+      <h1 class:list={['page-title', title.length > 60 && 'page-title--long']}>{title}</h1>
+      <p class="post-meta">
+        <time datetime={iso(date)}>{formatDate(date)}</time>{updated && <>, updated <time datetime={iso(updated)}>{formatDate(updated)}</time></>},
+        {minutes} minute read{draft && ', draft'}
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      {
+        tags.length > 0 && (
+          <p class="filed">
+            Filed under{' '}
+            {tags.map((tag, i) => <>{i > 0 && (i === tags.length - 1 ? ' and ' : ', ')}<a href={`/writing/tags/${tagSlug(tag)}/`}>{tag}</a></>)}.
+          </p>
+        )
+      }
+      {
+        (newer || older) && (
+          <nav class="post-nav" aria-label="More writing">
+            {newer && (
+              <p>
+                <span>Newer:</span> <a href={postUrl(newer)} rel="next">{newer.data.title}</a>
+              </p>
+            )}
+            {older && (
+              <p>
+                <span>Older:</span> <a href={postUrl(older)} rel="prev">{older.data.title}</a>
+              </p>
+            )}
+          </nav>
+        )
+      }
+      <p class="subscribe">New posts show up in the <a href="/rss.xml">RSS feed</a>.</p>
+    </footer>
+  </article>
+</Base>

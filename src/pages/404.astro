@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PixelText from '../components/PixelText.astro';
+---
+
+<Base title="Not found" description="There is nothing at this address.">
+  <div class="not-found">
+    <PixelText text="404" scale={9} decorative />
+    <h1 class="page-title">Nothing here</h1>
+    <p class="page-lede">There's no page at this address. It may have moved, or it never existed.</p>
+    <p>Try the <a href="/">home page</a>, or the list of <a href="/writing/">everything I've written</a>.</p>
+  </div>
+</Base>

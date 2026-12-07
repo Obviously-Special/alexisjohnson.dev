@@ -1,0 +1,25 @@
+---
+import { formatDate, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  descriptions?: boolean;
+  dateStyle?: 'long' | 'short' | 'day';
+}
+
+const { posts, descriptions = false, dateStyle = 'long' } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={postUrl(post)}>{post.data.title}</a>
+        <span class="leader" aria-hidden="true" />
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, dateStyle)}</time>
+        {post.data.draft && <span class="draft-badge">Draft</span>}
+        {descriptions && post.data.description && <p>{post.data.description}</p>}
+      </li>
+    ))
+  }
+</ol>

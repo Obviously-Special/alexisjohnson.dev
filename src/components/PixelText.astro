@@ -1,0 +1,25 @@
+---
+import { pixelRuns, PIXEL_HEIGHT } from '../lib/pixelfont';
+
+interface Props {
+  text: string;
+  scale?: number;
+  label?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { text, scale = 3, label = text, decorative = false, class: className } = Astro.props;
+const { width, runs } = pixelRuns(text);
+---
+
+<svg
+  class:list={['pixel-text', className]}
+  width={width * scale}
+  height={PIXEL_HEIGHT * scale}
+  viewBox={`0 0 ${width} ${PIXEL_HEIGHT}`}
+  shape-rendering="crispEdges"
+  {...decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': label }}
+>
+  {runs.map(([x, y, w]) => <rect x={x} y={y} width={w} height="1" />)}
+</svg>

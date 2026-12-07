@@ -1,0 +1,37 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/posts';
+
+// One page per Markdown file in src/content/pages, served at /<file name>/.
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, description, updated } = page.data;
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header class="post-header">
+      <h1 class="page-title">{title}</h1>
+      {
+        updated && (
+          <p class="post-meta">
+            Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time>
+          </p>
+        )
+      }
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

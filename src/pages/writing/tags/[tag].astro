@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, allTags, tagSlug, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return allTags(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+const count = posts.length === 1 ? 'One post' : `${posts.length} posts`;
+---
+
+<Base title={`Filed under ${tag}`} description={`Posts by Alexis Johnson filed under ${tag}.`}>
+  <h1 class="page-title">Filed under {tag}</h1>
+  <p class="page-lede">{count}. See <a href="/writing/">all writing</a> for everything else.</p>
+  <div class="year">
+    <PostList posts={posts} />
+  </div>
+</Base>

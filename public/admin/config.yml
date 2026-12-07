@@ -1,0 +1,78 @@
+# The editor at alexisjohnson.dev/admin (Sveltia CMS).
+# Sign in with a GitHub fine-grained personal access token that can read and write
+# this repository's contents. The README explains how to make one.
+# Saving a post commits it to main, and Cloudflare rebuilds the site about a minute later.
+
+backend:
+  name: github
+  repo: Obviously-Special/alexisjohnson.dev
+  branch: main
+  auth_methods: [token]
+
+site_url: https://alexisjohnson.dev
+display_url: https://alexisjohnson.dev
+
+# Images you upload go here and are served from /images/posts/.
+media_folder: public/images/posts
+public_folder: /images/posts
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    create: true
+    format: frontmatter
+    extension: md
+    # The date keeps files in order; the web address is just the title, e.g. /writing/my-post/.
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{title}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Description
+        name: description
+        widget: text
+        required: false
+        hint: One or two sentences. Shown on the home page and in the RSS feed.
+      - { label: Date, name: date, widget: datetime, type: date, format: 'YYYY-MM-DD' }
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Drafts are saved to the repository but not shown on the site.
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: Optional, separated by commas. Each tag gets its own page.
+      - { label: Body, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    create: true
+    format: frontmatter
+    extension: md
+    # The file name is the address: uses.md becomes /uses/.
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, required: false }
+      - label: Updated
+        name: updated
+        widget: datetime
+        type: date
+        format: 'YYYY-MM-DD'
+        required: false
+        hint: Shown under the title. Useful for the Now page.
+      - label: Order in the footer
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+        required: false
+      - { label: Body, name: body, widget: markdown }
