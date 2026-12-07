@@ -9,7 +9,7 @@ tags:
 
 Fortnite finally supports (most) Linux distros. NOT the other way around as some people like to say.
 
-When I got to the MokManager after enabling Secure Boot in my BIOS, I realised that i could not navigate it with my controller. The only button that worked was the volume up button as the 'Enter' key.
+When I got to the MokManager after enabling Secure Boot in my BIOS, I realised that I could not navigate it with the controller. The only button that worked was the volume up button as the 'Enter' key.
 
 ![MOKManager open on my Xbox Ally X](/images/posts/MOKManager.jpg)
 
@@ -19,19 +19,12 @@ This is where I needed an external keyboard. I didn't own one and I sure as hell
 
 I figured out that i could put Bazzite's key straight into the firmware's own list of trusted keys.
 
-
-
 1. With Secure Boot off, boot Bazzite, and copy the key to the boot partition
 `sudo cp /etc/pki/akmods/certs/akmods-ublue.der /boot/efi/ublue.der`
-
 2. Then go to BIOS > Advanced(Y) > Security 
-
 3. Under Security, click Expert Key Management > Authorized Signatures (db) > Append > If it asks to load factory defaults, choose **No** > Pick the boot partition's file system > ublue.der > File format: Public Key Certificate > Owner ID: default > Confirm
-
 4. Then set Secure Boot control to **Enabled** 
-
 5. Save and Exit from the BIOS.
-
 
 Once you boot into Bazzite, Secure Boot should be enabled. You can check by running `mokutil --sb-state `in Konsole.
 
