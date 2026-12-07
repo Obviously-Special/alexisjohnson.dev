@@ -47,6 +47,11 @@ collections:
         widget: list
         required: false
         hint: Optional, separated by commas. Each tag gets its own page.
+      - label: Tested on
+        name: tested
+        widget: string
+        required: false
+        hint: Optional, for how-tos. What you tried it on, for example "ROG Xbox Ally X, Bazzite". Shown under the date.
       - { label: Body, name: body, widget: markdown }
 
   - name: pages

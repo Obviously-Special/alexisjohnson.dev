@@ -20,7 +20,7 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, updated, draft, tags } = post.data;
+const { title, description, date, updated, tested, draft, tags } = post.data;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 // Long posts get a list of their sections at the top.
 const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -34,6 +34,7 @@ const showContents = sections.length >= 4;
       <p class="post-meta">
         <time datetime={iso(date)}>{formatDate(date)}</time>{updated && <>, updated <time datetime={iso(updated)}>{formatDate(updated)}</time></>}{draft && <>, draft</>}
       </p>
+      {tested && <p class="post-meta">Tested on {tested}</p>}
     </header>
 
     {

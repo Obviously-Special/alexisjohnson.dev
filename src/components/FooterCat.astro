@@ -1,39 +1,24 @@
 ---
-import { CAT_SLEEPING, CAT_AWAKE, HEART, spriteRects } from '../lib/sprites';
+import { CAT_ASLEEP, CAT_AWAKE, CAT_BLINK, HATS, HAT_SPOTS, HEART, spriteMarkup, zzzMarkup, type Hat } from '../lib/sprites';
 
-// A 16 x 16 box: the sleeping cat lies along the bottom, the awake cat sits up, a heart floats above.
-const sleeping = spriteRects(CAT_SLEEPING, 1, 10);
-const awake = spriteRects(CAT_AWAKE, 3, 6);
-const heart = spriteRects(HEART, 10, 0);
+// The cat lies on the end of the divider. src/scripts/cat.ts wakes it up in the daytime,
+// puts a hat on it on holidays, and lets it out to chase the mouse.
+const hats = Object.keys(HATS) as Hat[];
 ---
 
 <button class="footer-cat" type="button" aria-label="Pet the cat" title="Pet the cat">
-  <svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-    <g class="cat-sleeping">{sleeping.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}</g>
-    <g class="cat-awake">{awake.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}</g>
-    <g class="cat-heart">{heart.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}</g>
+  <svg width="70" height="44" viewBox="0 -7 35 22" shape-rendering="crispEdges" aria-hidden="true">
+    <g class="cat-asleep" set:html={spriteMarkup(CAT_ASLEEP)} />
+    <g class="cat-blink" set:html={spriteMarkup(CAT_BLINK)} />
+    <g class="cat-awake" set:html={spriteMarkup(CAT_AWAKE)} />
+    <g class="cat-zzz" set:html={zzzMarkup(25, 2)} />
+    {hats.map((hat) => <g class={`cat-hat cat-hat-${hat}`} set:html={spriteMarkup(HATS[hat], ...HAT_SPOTS.lying[hat])} />)}
+    <g class="cat-heart" set:html={spriteMarkup(HEART, 27, -1)} />
   </svg>
   <span class="sr-only" aria-live="polite"></span>
 </button>
+<button class="cat-out" type="button" hidden>Let the cat out</button>
 
-<script is:inline>
-  (() => {
-    const cat = document.querySelector('.footer-cat');
-    if (!cat) return;
-    const said = cat.querySelector('[aria-live]');
-    let timer;
-    const pet = () => {
-      cat.dataset.awake = 'true';
-      said.textContent = 'Purr.';
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        delete cat.dataset.awake;
-        said.textContent = '';
-      }, 1800);
-    };
-    cat.addEventListener('click', pet);
-    cat.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') pet();
-    });
-  })();
+<script>
+  import '../scripts/cat';
 </script>

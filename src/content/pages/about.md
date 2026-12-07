@@ -4,8 +4,26 @@ description: About Alexis Johnson.
 order: 1
 ---
 
-I'm Alexis Johnson. I mess around with tech and write up what I figure out, like [enrolling Bazzite's Secure Boot key on my ROG Xbox Ally X](/writing/how-i-enrolled-bazzite-s-secure-boot-key-without-a-keyboard-rog-xbox-ally-x/). Sometimes I write about games too.
+**Who are you?**\
+Alexis. Hi :)
 
-The cat at the bottom of every page is from an older version of this site, when the homepage was a pixel-art room. You can pet it.
+**What is this?**\
+My website. Mostly tech stuff I've figured out, and sometimes games.
 
-The site went up in November 2026. The [changelog](/changelog/) lists every version so far, and the [colophon](/colophon/) is about how it's made.
+**Is that a loaf of bread at the bottom of the page?**\
+It's a cat. It used to look a lot more like bread. You can pet it, and on a computer you can let it out to chase your mouse.
+
+**Where did the cat come from?**\
+The homepage used to be a pixel-art room, and the cat lived there. The room's gone now (it's in the [changelog](/changelog/)) but the cat stayed.
+
+**Why is the cat asleep?**\
+It's night where you are. It wakes up at 7am.
+
+**Why is the cat wearing a hat?**\
+It's a holiday (or the site's birthday).
+
+**Do you have a newsletter?**\
+No, but there's an [RSS feed](/rss.xml).
+
+**Can I email you?**\
+Yes: [alexis.a.johnson@proton.me](mailto:alexis.a.johnson@proton.me)

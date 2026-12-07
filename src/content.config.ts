@@ -15,6 +15,8 @@ const posts = defineCollection({
     description: z.string().optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // For how-tos: what it was tried on, e.g. "ROG Xbox Ally X, Bazzite". Shown under the date.
+    tested: z.string().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).nullable().default([]).transform((t) => t ?? []),
   }),

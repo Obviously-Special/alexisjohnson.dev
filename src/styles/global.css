@@ -215,7 +215,7 @@ main {
   font-size: 1rem;
 }
 
-/* The divider with the old room's cat asleep on the end of it. */
+/* The divider with the cat lying on the end of it. */
 .footer-top {
   display: flex;
   align-items: flex-end;
@@ -227,26 +227,120 @@ main {
   padding: 0;
   border: 0;
   background: none;
+  color: var(--muted); /* the z's */
   line-height: 0;
   cursor: pointer;
   border-radius: 4px;
 }
 
+/* Asleep, unless src/scripts/cat.ts says it's daytime. */
+.footer-cat .cat-blink,
 .footer-cat .cat-awake,
+.footer-cat .cat-hat,
 .footer-cat .cat-heart,
-.footer-cat[data-awake] .cat-sleeping {
+.footer-cat[data-state='awake'] .cat-asleep,
+.footer-cat[data-state='awake'] .cat-zzz,
+.footer-cat[data-petted] .cat-asleep,
+.footer-cat[data-petted] .cat-zzz {
+  display: none;
+}
+
+.footer-cat[data-state='awake'] .cat-blink,
+.footer-cat[data-state='awake'] .cat-awake,
+.footer-cat[data-petted] .cat-awake,
+.footer-cat[data-petted] .cat-heart,
+.footer-cat[data-hat='santa'] .cat-hat-santa,
+.footer-cat[data-hat='party'] .cat-hat-party,
+.footer-cat[data-hat='witch'] .cat-hat-witch {
+  display: inline;
+}
+
+/* Pet it in the daytime and it shuts its eyes. */
+.footer-cat[data-petted][data-state='awake'] .cat-awake {
+  display: none;
+}
+
+/* Out chasing the mouse. */
+.footer-cat.is-out {
   visibility: hidden;
 }
 
-.footer-cat[data-awake] .cat-awake,
-.footer-cat[data-awake] .cat-heart {
-  visibility: visible;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .footer-cat[data-awake] .cat-heart {
+  .footer-cat[data-petted] .cat-heart {
     animation: heart-up 1.8s steps(6) forwards;
   }
+
+  /* The open eyes go away for a moment, showing the shut ones underneath. */
+  .footer-cat[data-state='awake']:not([data-petted]) .cat-awake {
+    animation: cat-blink 4.5s step-end infinite;
+  }
+
+  .cat-zzz .z {
+    animation: 3s step-end infinite;
+  }
+
+  .cat-zzz .z1 {
+    animation-name: z1;
+  }
+
+  .cat-zzz .z2 {
+    animation-name: z2;
+  }
+
+  .cat-zzz .z3 {
+    animation-name: z3;
+  }
+}
+
+@keyframes cat-blink {
+  96% {
+    opacity: 0;
+  }
+}
+
+/* z, then zz, then zzZ, then a breath. */
+@keyframes z1 {
+  75% {
+    opacity: 0;
+  }
+}
+
+@keyframes z2 {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+
+@keyframes z3 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+
+/* The cat once it's let out. See src/scripts/cat.ts. */
+.pet {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+  color: var(--muted);
+}
+
+.pet svg {
+  display: block;
 }
 
 @keyframes heart-up {
@@ -306,7 +400,8 @@ main {
   gap: 0.25rem;
 }
 
-.theme-switch button {
+.theme-switch button,
+.cat-out {
   font: inherit;
   font-size: 0.9375rem;
   color: var(--muted);
@@ -317,8 +412,13 @@ main {
   border-radius: 3px;
 }
 
-.theme-switch button:hover {
+.theme-switch button:hover,
+.cat-out:hover {
   color: var(--ink);
+}
+
+.cat-out {
+  margin-left: 0.5rem;
 }
 
 .theme-switch button[aria-pressed='true'] {
@@ -494,6 +594,10 @@ main {
   color: var(--muted);
   font-size: 1rem;
   font-variant-numeric: lining-nums;
+}
+
+.post-meta + .post-meta {
+  margin-top: 0.25rem;
 }
 
 /* "On this page": the sections of a long post, under its title. */

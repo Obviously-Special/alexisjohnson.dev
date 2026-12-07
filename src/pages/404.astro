@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import PixelText from '../components/PixelText.astro';
-import { CAT_CURIOUS, spriteRects } from '../lib/sprites';
+import { CAT_SITTING, spriteRects } from '../lib/sprites';
 
-const cat = spriteRects(CAT_CURIOUS);
+const cat = spriteRects(CAT_SITTING);
 ---
 
 <Base title="Page not found" description="There’s nothing at this address.">
   <div class="not-found">
     <div class="not-found-art" aria-hidden="true">
       <PixelText text="404" scale={9} decorative />
-      <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges">
+      <svg width="40" height="44" viewBox="0 0 20 22" shape-rendering="crispEdges">
         {cat.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
       </svg>
     </div>
