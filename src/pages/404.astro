@@ -1,13 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PixelText from '../components/PixelText.astro';
+import { CAT_CURIOUS, spriteRects } from '../lib/sprites';
+
+const cat = spriteRects(CAT_CURIOUS);
 ---
 
-<Base title="Not found" description="There is nothing at this address.">
+<Base title="Page not found" description="There’s nothing at this address.">
   <div class="not-found">
-    <PixelText text="404" scale={9} decorative />
-    <h1 class="page-title">Nothing here</h1>
-    <p class="page-lede">There's no page at this address. It may have moved, or it never existed.</p>
-    <p>Try the <a href="/">home page</a>, or the list of <a href="/writing/">everything I've written</a>.</p>
+    <div class="not-found-art" aria-hidden="true">
+      <PixelText text="404" scale={9} decorative />
+      <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges">
+        {cat.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+      </svg>
+    </div>
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-lede">There’s nothing at this address. Maybe the link is wrong, or I deleted the page.</p>
+    <p>Go to the <a href="/">home page</a> or see <a href="/writing/">everything I’ve written</a>.</p>
   </div>
 </Base>

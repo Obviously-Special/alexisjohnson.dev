@@ -11,6 +11,7 @@
     "node": ">=22.23.4"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.6",
     "@fontsource-variable/newsreader": "5.3.0",

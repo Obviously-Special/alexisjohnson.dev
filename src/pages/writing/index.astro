@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import PixelText from '../../components/PixelText.astro';
+import YearGrid from '../../components/YearGrid.astro';
 import { getPosts, allTags, type Post } from '../../lib/posts';
 
 const posts = await getPosts();
@@ -12,11 +13,15 @@ for (const post of posts) {
   years.get(year)!.push(post);
 }
 const tags = allTags(posts);
+// A random-post link only makes sense once there are a few posts to pick from.
+const offerRandom = posts.filter((p) => !p.data.draft).length >= 5;
 ---
 
-<Base title="Writing" description="Everything Alexis Johnson has written here, newest first.">
+<Base title="Writing" description="Everything Alexis Johnson has written, newest first.">
   <h1 class="page-title">Writing</h1>
-  <p class="page-lede">Everything I've written here, newest first. You can also follow along with the <a href="/rss.xml">RSS feed</a>.</p>
+  <p class="page-lede">
+    Everything I’ve written, newest first.{offerRandom && <> Or read a <a href="/random/">random one</a>.</>} There’s also an <a href="/rss.xml">RSS feed</a>.
+  </p>
 
   {
     [...years].map(([year, list]) => (
@@ -24,6 +29,7 @@ const tags = allTags(posts);
         <h2 id={`year-${year}`}>
           <PixelText text={year} scale={3} label={year} />
         </h2>
+        <YearGrid year={Number(year)} posts={list} />
         <PostList posts={list} dateStyle="day" />
       </section>
     ))
@@ -31,8 +37,8 @@ const tags = allTags(posts);
 
   {
     tags.length > 0 && (
-      <section aria-labelledby="topics">
-        <h2 class="section-title" id="topics">Topics</h2>
+      <section aria-labelledby="tags">
+        <h2 class="section-title" id="tags">Tags</h2>
         <ul class="tag-cloud">
           {tags.map((t) => (
             <li>

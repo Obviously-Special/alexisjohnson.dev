@@ -2,8 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Blog posts: one Markdown file each in src/content/posts.
-// A file named 2026-12-07-hello-world-again.md is served at /writing/hello-world-again/.
+// Posts: one Markdown file each in src/content/posts.
+// A file named 2026-12-07-my-post.md is served at /writing/my-post/.
 const posts = defineCollection({
   loader: glob({
     base: './src/content/posts',

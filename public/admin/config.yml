@@ -68,7 +68,7 @@ collections:
         type: date
         format: 'YYYY-MM-DD'
         required: false
-        hint: Shown under the title. Useful for the Now page.
+        hint: Optional. Shown under the title.
       - label: Order in the footer
         name: order
         widget: number

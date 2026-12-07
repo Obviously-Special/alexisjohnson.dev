@@ -4,6 +4,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
 import PixelText from '../components/PixelText.astro';
+import FooterCat from '../components/FooterCat.astro';
 import { SITE, NAV } from '../lib/site';
 
 interface Props {
@@ -24,7 +25,7 @@ const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.dat
 const footerLinks = [
   { href: '/writing/', label: 'Writing' },
   ...pages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
-  { href: '/rss.xml', label: 'RSS feed' },
+  { href: '/rss.xml', label: 'RSS' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -38,6 +39,7 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
@@ -45,6 +47,10 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="A pixel-art orange cat" />
     <meta name="twitter:card" content="summary" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="color-scheme" content="light dark" />
@@ -84,7 +90,10 @@ const year = new Date().getFullYear();
       </main>
 
       <footer class="site-footer">
-        <div class="pixel-rule" aria-hidden="true"></div>
+        <div class="footer-top">
+          <div class="pixel-rule" aria-hidden="true"></div>
+          <FooterCat />
+        </div>
         <nav aria-label="Site">
           <ul class="footer-links">
             {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -120,6 +129,36 @@ const year = new Date().getFullYear();
           }),
         );
         sync();
+
+        // Copy buttons on code blocks. Without JavaScript they stay hidden.
+        document.querySelectorAll('.code-block .copy-button').forEach((button) => {
+          const code = button.closest('.code-block')?.querySelector('pre code');
+          if (!code || !navigator.clipboard) return;
+          button.hidden = false;
+          let timer;
+          button.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ''));
+              button.textContent = 'Copied';
+            } catch {
+              button.textContent = 'Couldn’t copy';
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => (button.textContent = 'Copy'), 1600);
+          });
+        });
+
+        // A # next to each heading in a post, so you can copy a link to that section.
+        // Mouse only: screen readers would read it as part of every heading's name.
+        document.querySelectorAll('.prose :is(h2, h3)[id]').forEach((heading) => {
+          const link = document.createElement('a');
+          link.className = 'heading-link';
+          link.href = `#${heading.id}`;
+          link.tabIndex = -1;
+          link.setAttribute('aria-hidden', 'true');
+          link.textContent = '#';
+          heading.append(' ', link);
+        });
       })();
     </script>
   </body>

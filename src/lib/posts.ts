@@ -11,11 +11,6 @@ export async function getPosts(): Promise<Post[]> {
 
 export const postUrl = (post: Post) => `/writing/${post.id}/`;
 
-export function readingMinutes(body = ''): number {
-  const words = body.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 230));
-}
-
 export function tagSlug(tag: string): string {
   return tag.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }

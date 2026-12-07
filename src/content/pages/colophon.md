@@ -1,13 +1,13 @@
 ---
 title: Colophon
-description: How alexisjohnson.dev is made.
+description: How this site is made.
 order: 4
 ---
 
-This site is built with [Astro](https://astro.build) and hosted on [Cloudflare](https://www.cloudflare.com). Every page is a plain static file. There's no tracking, no analytics and no cookies.
+The site is built with [Astro](https://astro.build) and hosted on [Cloudflare](https://www.cloudflare.com). Posts are Markdown files in a Git repository. When I publish one, the site rebuilds itself in about a minute.
 
-Posts are Markdown files in a Git repository. Publishing one means committing it, and the site rebuilds itself about a minute later.
+The font is [Newsreader](https://github.com/productiontype/Newsreader) by Production Type. The pixel letters at the top of each page were made for this site.
 
-The text is set in [Newsreader](https://github.com/productiontype/Newsreader), a typeface by Production Type, released under the SIL Open Font License. The name at the top of every page is drawn in a tiny pixel font made for this site.
+I don't use any tracking or analytics.
 
-There's an [RSS feed](/rss.xml) and a [sitemap](/sitemap-index.xml).
+If you use a feed reader, there's an [RSS feed](/rss.xml).

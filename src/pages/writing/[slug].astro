@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate, readingMinutes, tagSlug, postUrl, type Post } from '../../lib/posts';
+import { getPosts, formatDate, tagSlug, postUrl, type Post } from '../../lib/posts';
+import { CAT_FACE, spriteSvg } from '../../lib/sprites';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -18,10 +19,12 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, description, date, updated, draft, tags } = post.data;
-const minutes = readingMinutes(post.body);
 const iso = (d: Date) => d.toISOString().slice(0, 10);
+// Long posts get a list of their sections at the top.
+const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showContents = sections.length >= 4;
 ---
 
 <Base title={title} description={description} type="article" published={date}>
@@ -29,21 +32,36 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     <header class="post-header">
       <h1 class:list={['page-title', title.length > 60 && 'page-title--long']}>{title}</h1>
       <p class="post-meta">
-        <time datetime={iso(date)}>{formatDate(date)}</time>{updated && <>, updated <time datetime={iso(updated)}>{formatDate(updated)}</time></>},
-        {minutes} minute read{draft && ', draft'}
+        <time datetime={iso(date)}>{formatDate(date)}</time>{updated && <>, updated <time datetime={iso(updated)}>{formatDate(updated)}</time></>}{draft && <>, draft</>}
       </p>
     </header>
+
+    {
+      showContents && (
+        <nav class="contents" aria-label="On this page">
+          <p class="contents-title">On this page</p>
+          <ol>
+            {sections.map((h) => (
+              <li class:list={[h.depth === 3 && 'contents-sub']}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
 
     <div class="prose">
       <Content />
     </div>
 
+    <p class="end-mark"><Fragment set:html={spriteSvg(CAT_FACE, 32)} /></p>
+
     <footer class="post-footer">
       {
         tags.length > 0 && (
           <p class="filed">
-            Filed under{' '}
-            {tags.map((tag, i) => <>{i > 0 && (i === tags.length - 1 ? ' and ' : ', ')}<a href={`/writing/tags/${tagSlug(tag)}/`}>{tag}</a></>)}.
+            Tags: {tags.map((tag, i) => <>{i > 0 && ', '}<a href={`/writing/tags/${tagSlug(tag)}/`}>{tag}</a></>)}
           </p>
         )
       }
@@ -63,7 +81,6 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
           </nav>
         )
       }
-      <p class="subscribe">New posts show up in the <a href="/rss.xml">RSS feed</a>.</p>
     </footer>
   </article>
 </Base>

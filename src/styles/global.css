@@ -11,6 +11,10 @@
   --link-hover: #1b329c;
   --highlight: #ffe27a;
   --code-bg: #eaecf1;
+  /* Tip, warning and cat boxes in posts. Note boxes use --link. */
+  --tip: #17734a;
+  --warning: #b0401a;
+  --cat: #9a5508;
   --column: 40rem;
   /* Extra tap area around small standalone links, so they are at least 36px tall. */
   --hit: 0.5rem;
@@ -30,6 +34,9 @@
     --link-hover: #c4d0ff;
     --highlight: #5c4d0f;
     --code-bg: #1b1e26;
+    --tip: #7fd3a5;
+    --warning: #ff9f82;
+    --cat: #e8a33d;
     color-scheme: dark;
   }
 }
@@ -44,6 +51,9 @@
   --link-hover: #c4d0ff;
   --highlight: #5c4d0f;
   --code-bg: #1b1e26;
+  --tip: #7fd3a5;
+  --warning: #ff9f82;
+  --cat: #e8a33d;
   color-scheme: dark;
 }
 
@@ -205,8 +215,52 @@ main {
   font-size: 1rem;
 }
 
-.site-footer .pixel-rule {
-  margin-bottom: 1.75rem;
+/* The divider with the old room's cat asleep on the end of it. */
+.footer-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-cat {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.footer-cat .cat-awake,
+.footer-cat .cat-heart,
+.footer-cat[data-awake] .cat-sleeping {
+  visibility: hidden;
+}
+
+.footer-cat[data-awake] .cat-awake,
+.footer-cat[data-awake] .cat-heart {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-cat[data-awake] .cat-heart {
+    animation: heart-up 1.8s steps(6) forwards;
+  }
+}
+
+@keyframes heart-up {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+.footer-row a {
+  color: var(--muted);
 }
 
 .footer-links,
@@ -285,11 +339,6 @@ main {
   font-weight: 400;
   letter-spacing: -0.005em;
   text-wrap: pretty;
-}
-
-.intro-more {
-  margin: 1.25rem 0 0;
-  color: var(--muted);
 }
 
 .section-title {
@@ -408,6 +457,26 @@ main {
   line-height: 0;
 }
 
+/* A square per day of the year; days with a post are filled in. */
+.year-grid {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.year-grid .day {
+  fill: var(--faint);
+}
+
+.year-grid .post-day {
+  fill: var(--link);
+}
+
+.year-grid a:hover .post-day {
+  fill: var(--link-hover);
+}
+
 .tag-cloud span {
   color: var(--muted);
   font-size: 0.85em;
@@ -425,6 +494,66 @@ main {
   color: var(--muted);
   font-size: 1rem;
   font-variant-numeric: lining-nums;
+}
+
+/* "On this page": the sections of a long post, under its title. */
+.contents {
+  margin-bottom: clamp(2rem, 6vw, 3rem);
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--faint);
+  font-size: 1rem;
+}
+
+.contents-title {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li + li {
+  margin-top: 0.3rem;
+}
+
+.contents .contents-sub {
+  padding-left: 1.25rem;
+}
+
+.contents a {
+  color: var(--ink);
+  text-decoration-color: var(--faint);
+}
+
+.contents a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+
+/* The # after a heading in a post, shown when you point at the heading. */
+.heading-link {
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.prose :is(h2, h3):hover .heading-link {
+  opacity: 1;
+}
+
+.heading-link:hover {
+  color: var(--link);
+}
+
+/* The cat's face after the last paragraph of a post. */
+.end-mark {
+  margin: 2.5rem 0 0;
+  line-height: 0;
 }
 
 .prose {
@@ -489,6 +618,48 @@ main {
   font-style: italic;
 }
 
+/* A quote that starts with [!NOTE], [!TIP], [!WARNING] or [!CAT] becomes one of these
+   (see src/lib/markdown-plugins.ts). */
+.prose .callout {
+  --accent: var(--link);
+  padding: 0.875rem 1.125rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+}
+
+.prose .callout-tip {
+  --accent: var(--tip);
+}
+
+.prose .callout-warning {
+  --accent: var(--warning);
+}
+
+.prose .callout-cat {
+  --accent: var(--cat);
+}
+
+.callout > * {
+  margin-block: 0;
+}
+
+.callout > * + * {
+  margin-top: 0.5em;
+}
+
+.callout-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.callout-label svg {
+  flex: none;
+}
+
 .prose hr {
   margin-block: 2.75em;
   margin-inline: auto;
@@ -546,6 +717,60 @@ main {
   background: none;
   padding: 0;
   font-size: inherit;
+}
+
+.prose kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--leader);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.78em;
+  font-variant-numeric: normal;
+  white-space: nowrap;
+}
+
+/* Highlighted code gets a slim bar on top with the language and a Copy button. */
+.prose .code-block {
+  margin-inline: calc(-1 * clamp(0rem, 2vw, 1.25rem));
+  border-radius: 6px;
+  background: var(--code-bg);
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.5rem 0 1.25rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.copy-button {
+  margin-left: auto;
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.prose .code-block pre {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-radius: 0 0 6px 6px;
 }
 
 /* Syntax colours from Shiki: light by default, dark when the page is dark. */
@@ -622,14 +847,15 @@ main {
   color: var(--muted);
 }
 
-.subscribe {
-  margin-top: 1.75rem !important;
-  color: var(--muted);
-}
-
 /* ---------- 404 ---------- */
+
+.not-found-art {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
 
 .not-found .pixel-text {
   color: var(--faint);
-  margin-bottom: 2rem;
 }
