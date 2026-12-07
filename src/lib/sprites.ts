@@ -231,12 +231,15 @@ export function spriteMarkup(rows: string[], ox = 0, oy = 0): string {
     .join('');
 }
 
-// A sprite scaled up by whole pixels onto a square background, as RGBA bytes for a PNG.
-export function spriteRgba(rows: string[], scale: number, size: number, background: string): Uint8Array {
+// A sprite scaled up by whole pixels onto a square, as RGBA bytes for a PNG.
+// With no background colour, the square is see-through.
+export function spriteRgba(rows: string[], scale: number, size: number, background: string | null): Uint8Array {
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const px = new Uint8Array(size * size * 4);
-  const [br, bg, bb] = rgb(background);
-  for (let i = 0; i < size * size; i++) px.set([br, bg, bb, 255], i * 4);
+  if (background) {
+    const [br, bg, bb] = rgb(background);
+    for (let i = 0; i < size * size; i++) px.set([br, bg, bb, 255], i * 4);
+  }
   const ox = Math.floor((size - rows[0].length * scale) / 2);
   const oy = Math.floor((size - rows.length * scale) / 2);
   for (const r of spriteRects(rows)) {
