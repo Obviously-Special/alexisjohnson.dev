@@ -15,7 +15,7 @@ When I got to the MokManager after enabling Secure Boot in my BIOS, I realised t
 
 _MokManager on the Xbox Ally X_
 
-This is where I needed an external keyboard. I didn't own one and I sure as hell was not going to buy one, So here's what I did.
+This was where I needed an external keyboard. I didn't own one and I sure as hell was not going to buy one, So here's what I did.
 
 I figured out that i could put Bazzite's key straight into the firmware's own list of trusted keys.
 
