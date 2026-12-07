@@ -1,0 +1,53 @@
+---
+import { postUrl, type Post } from '../lib/posts';
+
+// One small square per day of the year, a week per column (Monday at the top), with the days
+// that have a post filled in. The current year stops at today.
+interface Props {
+  year: number;
+  posts: Post[];
+}
+
+const { year, posts } = Astro.props;
+const DAY = 86400000;
+const start = Date.UTC(year, 0, 1);
+const end = Date.UTC(year + 1, 0, 1);
+const today = new Date();
+const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+const last = Math.min(end - DAY, todayUtc);
+const offset = (new Date(start).getUTCDay() + 6) % 7; // Monday = 0
+
+const byDay = new Map<number, Post[]>();
+for (const post of posts) {
+  const d = post.data.date;
+  const key = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  if (!byDay.has(key)) byDay.set(key, []);
+  byDay.get(key)!.push(post);
+}
+
+const cells: { x: number; y: number; posts?: Post[] }[] = [];
+for (let t = start, i = 0; t <= last; t += DAY, i++) {
+  const slot = i + offset;
+  cells.push({ x: Math.floor(slot / 7) * 6, y: (slot % 7) * 6, posts: byDay.get(t) });
+}
+const width = cells.length ? cells[cells.length - 1].x + 5 : 0;
+const count = posts.length === 1 ? 'One post' : `${posts.length} posts`;
+---
+
+{
+  cells.length > 0 && (
+    <svg class="year-grid" width={width} height="41" viewBox={`0 0 ${width} 41`} shape-rendering="crispEdges" role="img" aria-label={`${count} in ${year}`}>
+      {cells.map((c) =>
+        c.posts ? (
+          <a href={postUrl(c.posts[0])} tabindex="-1" aria-hidden="true">
+            <rect class="post-day" x={c.x} y={c.y} width="5" height="5">
+              <title>{c.posts.map((p) => p.data.title).join(', ')}</title>
+            </rect>
+          </a>
+        ) : (
+          <rect class="day" x={c.x} y={c.y} width="5" height="5" />
+        ),
+      )}
+    </svg>
+  )
+}

@@ -1,0 +1,31 @@
+---
+import type { Game } from '../lib/games';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  games: Game[];
+  dateKey?: 'started' | 'finished';
+}
+
+const { games, dateKey } = Astro.props;
+const when = (g: Game) => (dateKey && g[dateKey] ? new Date(`${g[dateKey]}T00:00:00Z`) : undefined);
+---
+
+<ul class="post-list game-list">
+  {
+    games.map((g) => {
+      const date = when(g);
+      return (
+        <li>
+          <span class="game-title">
+            {g.title}
+            {g.platform && <span class="game-platform">{g.platform}</span>}
+          </span>
+          <span class="leader" aria-hidden="true" />
+          {date ? <time datetime={g[dateKey!]}>{formatDate(date, 'short')}</time> : <span />}
+          {g.note && <p>{g.note}</p>}
+        </li>
+      );
+    })
+  }
+</ul>

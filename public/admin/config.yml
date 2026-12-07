@@ -49,6 +49,35 @@ collections:
         hint: Optional, separated by commas. Each tag gets its own page.
       - { label: Body, name: body, widget: markdown }
 
+  # The games log on /games, and the "Right now I'm playing" line on the home page.
+  - name: lists
+    label: Lists
+    files:
+      - name: games
+        label: Games
+        file: src/data/games.json
+        format: json
+        fields:
+          - label: Games
+            name: games
+            widget: list
+            summary: '{{fields.title}} ({{fields.status}})'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Platform, name: platform, widget: string, required: false }
+              - label: Status
+                name: status
+                widget: select
+                default: playing
+                options:
+                  - { label: Playing, value: playing }
+                  - { label: Finished, value: finished }
+                  - { label: Dropped, value: dropped }
+                  - { label: Up next, value: next }
+              - { label: Started, name: started, widget: datetime, type: date, format: 'YYYY-MM-DD', required: false }
+              - { label: Finished, name: finished, widget: datetime, type: date, format: 'YYYY-MM-DD', required: false }
+              - { label: Note, name: note, widget: string, required: false, hint: Optional. One line. }
+
   - name: pages
     label: Pages
     label_singular: Page
@@ -68,7 +97,7 @@ collections:
         type: date
         format: 'YYYY-MM-DD'
         required: false
-        hint: Shown under the title. Useful for the Now page.
+        hint: Optional. Shown under the title.
       - label: Order in the footer
         name: order
         widget: number

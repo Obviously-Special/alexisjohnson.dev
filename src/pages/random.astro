@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl } from '../lib/posts';
+
+// Sends you to a random post. Without JavaScript, it links to the full list instead.
+const urls = (await getPosts()).filter((p) => !p.data.draft).map(postUrl);
+---
+
+<Base title="Random post" description="Goes to a random post on Alexis Johnson's blog.">
+  <h1 class="page-title">Random post</h1>
+  <p class="page-lede">Taking you to a random post. If nothing happens, <a href="/writing/">pick one from the blog</a>.</p>
+  <script is:inline define:vars={{ urls }}>
+    if (urls.length) location.replace(urls[Math.floor(Math.random() * urls.length)]);
+  </script>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import GameList from '../components/GameList.astro';
+import PixelText from '../components/PixelText.astro';
+import { hasGames, playing, next, dropped, finishedByYear } from '../lib/games';
+---
+
+<Base title="Games" description="Games Alexis Johnson is playing and has played.">
+  <h1 class="page-title">Games</h1>
+  <p class="page-lede">What I’m playing and what I’ve played.</p>
+
+  {!hasGames && <p class="year">Nothing here yet.</p>}
+
+  {
+    playing.length > 0 && (
+      <section class="year" aria-labelledby="playing">
+        <h2 class="section-title" id="playing">Playing</h2>
+        <GameList games={playing} dateKey="started" />
+      </section>
+    )
+  }
+
+  {
+    next.length > 0 && (
+      <section class="year" aria-labelledby="next">
+        <h2 class="section-title" id="next">Up next</h2>
+        <GameList games={next} />
+      </section>
+    )
+  }
+
+  {
+    finishedByYear.map(([year, list]) => (
+      <section class="year" aria-labelledby={`finished-${year}`}>
+        {/^\d{4}$/.test(year) ? (
+          <h2 id={`finished-${year}`}>
+            <PixelText text={year} scale={3} label={`Finished in ${year}`} />
+          </h2>
+        ) : (
+          <h2 class="section-title" id={`finished-${year}`}>Finished</h2>
+        )}
+        <GameList games={list} dateKey="finished" />
+      </section>
+    ))
+  }
+
+  {
+    dropped.length > 0 && (
+      <section class="year" aria-labelledby="dropped">
+        <h2 class="section-title" id="dropped">Dropped</h2>
+        <GameList games={dropped} />
+      </section>
+    )
+  }
+</Base>

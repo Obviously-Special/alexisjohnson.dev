@@ -17,12 +17,10 @@ interface Props {
 }
 
 const { tag, posts } = Astro.props;
-const count = posts.length === 1 ? 'One post' : `${posts.length} posts`;
 ---
 
-<Base title={`Filed under ${tag}`} description={`Posts by Alexis Johnson filed under ${tag}.`}>
-  <h1 class="page-title">Filed under {tag}</h1>
-  <p class="page-lede">{count}. See <a href="/writing/">all writing</a> for everything else.</p>
+<Base title={`Posts tagged ${tag}`} description={`Alexis Johnson's posts tagged ${tag}.`}>
+  <h1 class="page-title">Posts tagged {tag}</h1>
   <div class="year">
     <PostList posts={posts} />
   </div>

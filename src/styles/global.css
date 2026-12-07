@@ -205,8 +205,52 @@ main {
   font-size: 1rem;
 }
 
-.site-footer .pixel-rule {
-  margin-bottom: 1.75rem;
+/* The divider with the old room's cat asleep on the end of it. */
+.footer-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-cat {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.footer-cat .cat-awake,
+.footer-cat .cat-heart,
+.footer-cat[data-awake] .cat-sleeping {
+  visibility: hidden;
+}
+
+.footer-cat[data-awake] .cat-awake,
+.footer-cat[data-awake] .cat-heart {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-cat[data-awake] .cat-heart {
+    animation: heart-up 1.8s steps(6) forwards;
+  }
+}
+
+@keyframes heart-up {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+.footer-row a {
+  color: var(--muted);
 }
 
 .footer-links,
@@ -287,9 +331,15 @@ main {
   text-wrap: pretty;
 }
 
-.intro-more {
+.now-playing {
   margin: 1.25rem 0 0;
   color: var(--muted);
+}
+
+.game-platform {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85em;
 }
 
 .section-title {
@@ -406,6 +456,26 @@ main {
   margin: 0 0 0.75rem;
   color: var(--muted);
   line-height: 0;
+}
+
+/* A square per day of the year; days with a post are filled in. */
+.year-grid {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.year-grid .day {
+  fill: var(--faint);
+}
+
+.year-grid .post-day {
+  fill: var(--link);
+}
+
+.year-grid a:hover .post-day {
+  fill: var(--link-hover);
 }
 
 .tag-cloud span {
@@ -622,14 +692,15 @@ main {
   color: var(--muted);
 }
 
-.subscribe {
-  margin-top: 1.75rem !important;
-  color: var(--muted);
-}
-
 /* ---------- 404 ---------- */
+
+.not-found-art {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
 
 .not-found .pixel-text {
   color: var(--faint);
-  margin-bottom: 2rem;
 }

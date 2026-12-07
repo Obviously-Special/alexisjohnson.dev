@@ -3,17 +3,26 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { SITE } from '../lib/site';
+import { playing } from '../lib/games';
 
 const posts = await getPosts();
 const recent = posts.slice(0, 5);
+const nowPlaying = playing.slice(0, 2);
 ---
 
 <Base>
   <h1 class="sr-only">{SITE.title}</h1>
-  <p class="intro">I'm Alexis Johnson. I like video games, 2D ones most of all, and this is where I write things down.</p>
-  <p class="intro-more">More <a href="/about/">about me</a>, and what I'm doing <a href="/now/">now</a>.</p>
+  <p class="intro">Hi, I’m Alexis. I like video games (especially 2D ones) and messing around with tech. This is my blog.</p>
+  {
+    nowPlaying.length > 0 && (
+      <p class="now-playing">
+        Right now I’m playing{' '}
+        {nowPlaying.map((g, i) => <>{i > 0 && ' and '}<a href="/games/">{g.title}</a>{g.platform && ` on ${g.platform}`}</>)}.
+      </p>
+    )
+  }
 
-  <h2 class="section-title">Recent writing</h2>
-  {recent.length > 0 ? <PostList posts={recent} descriptions /> : <p>Nothing here yet. The first post is on its way.</p>}
-  {posts.length > recent.length && <p class="more-link"><a href="/writing/">All writing</a></p>}
+  <h2 class="section-title">Posts</h2>
+  {recent.length > 0 ? <PostList posts={recent} descriptions /> : <p>No posts yet.</p>}
+  {posts.length > recent.length && <p class="more-link"><a href="/writing/">All posts</a></p>}
 </Base>

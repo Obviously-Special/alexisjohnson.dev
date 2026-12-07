@@ -4,7 +4,9 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
 import PixelText from '../components/PixelText.astro';
+import FooterCat from '../components/FooterCat.astro';
 import { SITE, NAV } from '../lib/site';
+import { hasGames } from '../lib/games';
 
 interface Props {
   title?: string;
@@ -22,9 +24,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 // Every page in src/content/pages gets a footer link automatically.
 const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
 const footerLinks = [
-  { href: '/writing/', label: 'Writing' },
+  { href: '/writing/', label: 'Blog' },
   ...pages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
-  { href: '/rss.xml', label: 'RSS feed' },
+  ...(hasGames ? [{ href: '/games/', label: 'Games' }] : []),
+  { href: '/rss.xml', label: 'RSS' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -84,7 +87,10 @@ const year = new Date().getFullYear();
       </main>
 
       <footer class="site-footer">
-        <div class="pixel-rule" aria-hidden="true"></div>
+        <div class="footer-top">
+          <div class="pixel-rule" aria-hidden="true"></div>
+          <FooterCat />
+        </div>
         <nav aria-label="Site">
           <ul class="footer-links">
             {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
