@@ -9,13 +9,13 @@ tags:
 
 Fortnite finally supports (most) Linux distros. NOT the other way around as some people like to say.
 
-When I got to the MokManager after enabling Secure Boot in my BIOS, I realised that I could not navigate it with the controller. The only button that worked was the volume up button as the 'Enter' key.
+When I got to the MokManager after enabling Secure Boot in my BIOS, I realised that I couldn't navigate it with the controller. The only button that worked was the volume up button as the 'Enter' key.
 
 ![MOKManager open on my Xbox Ally X](/images/posts/MOKManager.jpg)
 
 _MokManager on the Xbox Ally X_
 
-This was where I needed an external keyboard. I didn't own one and I sure as hell was not going to buy one, So here's what I did.
+This was where I needed an external keyboard. I didn't own one and I sure as hell wasn't going to buy one, So here's what I did.
 
 I figured out that i could put Bazzite's key straight into the firmware's own list of trusted keys.
 
