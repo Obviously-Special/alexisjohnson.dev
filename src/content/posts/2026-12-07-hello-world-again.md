@@ -2,6 +2,7 @@
 title: Hello world, again
 description: This site has already been a plain-text placeholder and a pixel-art room. Now it's a blog.
 date: 2026-12-07
+draft: true
 tags:
   - meta
 ---
